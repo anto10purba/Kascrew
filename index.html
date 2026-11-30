@@ -1077,6 +1077,9 @@ function calcTotals() {
 
 // ─── RENDER ────────────────────────────────────────────────
 function render() {
+  if (Array.isArray(state.members)) {
+    state.members.sort((a,b)=>String(a.name).trim().localeCompare(String(b.name).trim(),'id',{sensitivity:'base',numeric:true}));
+  }
   if (!currentRole) return; // belum login
   const isAdmin = currentRole === 'admin';
   const mk = getMK();
@@ -1888,6 +1891,9 @@ function closeShare() {
 
 // ─── HISTORY IURAN ─────────────────────────────────────────
 function renderHistory() {
+  if (Array.isArray(state.members)) {
+    state.members.sort((a,b)=>String(a.name).trim().localeCompare(String(b.name).trim(),'id',{sensitivity:'base',numeric:true}));
+  }
   const search  = (document.getElementById('histSearch')?.value || '').toLowerCase();
   const selYear = document.getElementById('histYear')?.value  || '';
   const selMon  = document.getElementById('histMonth')?.value || '';
