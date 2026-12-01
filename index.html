@@ -2613,6 +2613,20 @@ function checkPin() {
 function applyRoleUI() {
   const isAdmin = currentRole === 'admin';
   document.getElementById('tabSettings').style.display = isAdmin ? '' : 'none';
+  // Mode anggota: hanya tab Dashboard & Catatan
+  const memberTabs = ['dashboard','notes'];
+  let activeHidden = false;
+  document.querySelectorAll('.tabs .tab').forEach(t => {
+    const m = (t.getAttribute('onclick')||'').match(/switchTab\('([^']+)'/);
+    if (!m) return;
+    const allowed = isAdmin || memberTabs.includes(m[1]);
+    t.style.display = allowed ? '' : 'none';
+    if (!allowed && t.classList.contains('active')) activeHidden = true;
+  });
+  if (activeHidden) {
+    const dashTab = document.querySelector(".tabs .tab[onclick*=\"'dashboard'\"]");
+    if (dashTab) switchTab('dashboard', dashTab);
+  }
   // Tombol bayar iuran — tampil untuk member di dashboard
   const btnMemberPay = document.getElementById('btnMemberPay');
   if (btnMemberPay) btnMemberPay.style.display = !isAdmin ? 'block' : 'none';
